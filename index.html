@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELHADJ AUTO 13 | معرض السيارات الصينية</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">EA13</div>
+        <div>
+          <div class="brand-name" data-i18n="brandName">ELHADJ AUTO 13</div>
+          <div class="brand-sub" data-i18n="brandSub">الرمشي - تلمسان | استيراد السيارات الصينية</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#catalog" data-i18n="navCatalog">الكتالوج</a>
+        <a href="#ai-advisor" data-i18n="navAI">المستشار الذكي</a>
+        <a href="#loyal-fan" data-i18n="navLoyal">المتابع الوفي</a>
+      </nav>
+      <div class="lang-switch">
+        <button data-lang="ar" class="active">AR</button>
+        <button data-lang="fr">FR</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill" data-i18n="heroPill">أقل من 3 سنوات • مطابقة لمعايير الاستيراد</span>
+        <h1 data-i18n="heroTitle">+1000 سيارة صينية حديثة بين يديك</h1>
+        <p data-i18n="heroDesc">
+          تصفح الفئات التجارية، السياحية، والرياضية مع معاينة تحريكية للألوان الحقيقية،
+          واستشر الذكاء الاصطناعي لاختيار سيارتك ثم اطلب السعر والتوفر فوراً عبر واتساب.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#catalog" data-i18n="ctaCatalog">تصفح السيارات</a>
+          <a class="btn btn-outline" href="#ai-advisor" data-i18n="ctaAI">اسأل الذكاء الاصطناعي</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="stat-row">
+          <div><strong id="totalCarsCount">1024</strong><span data-i18n="statModels">موديل متاح</span></div>
+          <div><strong>2024–2026</strong><span data-i18n="statYears">سنوات الصنع</span></div>
+          <div><strong>3</strong><span data-i18n="statCats">فئات رئيسية</span></div>
+        </div>
+        <div class="fb-note" data-i18n="fbNote">
+          ملاحظة: الصور المعروضة تستخدم معاينة تحريكية ذكية قابلة للربط الفوري بصور منشورات صفحة فيسبوك الخاصة بالمعرض.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai-advisor" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="aiTitle">المستشار الذكي لاختيار السيارة (AI)</h2>
+        <p data-i18n="aiDesc">حدد استخدامك الأساسي ونوع المحرك ليقترح النظام أفضل 3 سيارات من الكتالوج.</p>
+      </div>
+      <div class="ai-box">
+        <select id="aiCategory">
+          <option value="all" data-i18n="catAll">كل الفئات</option>
+          <option value="touring" data-i18n="catTouring">سياحي / عائلي</option>
+          <option value="commercial" data-i18n="catCommercial">تجاري / نفعي</option>
+          <option value="sports" data-i18n="catSports">رياضي</option>
+        </select>
+        <select id="aiEngine">
+          <option value="any" data-i18n="engAny">أي محرك</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="EV">EV</option>
+          <option value="Turbo">Turbo</option>
+          <option value="Diesel">Diesel</option>
+        </select>
+        <button id="aiRecommendBtn" class="btn btn-gold" data-i18n="aiBtn">اقترح سيارتي</button>
+      </div>
+      <div id="aiResults" class="grid cards-3 mt-16"></div>
+    </div>
+  </section>
+
+  <section id="catalog" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="catalogTitle">كتالوج السيارات الصينية</h2>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="ابحث عن ماركة أو موديل..." />
+          <select id="categoryFilter">
+            <option value="all" data-i18n="catAll">كل الفئات</option>
+            <option value="touring" data-i18n="catTouring">سياحي / عائلي</option>
+            <option value="commercial" data-i18n="catCommercial">تجاري / نفعي</option>
+            <option value="sports" data-i18n="catSports">رياضي</option>
+          </select>
+          <select id="yearFilter">
+            <option value="all" data-i18n="yearAll">كل السنوات</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+        </div>
+      </div>
+      <div id="carsGrid" class="grid cards-3"></div>
+      <div class="pagination">
+        <button id="prevPage" class="btn btn-outline" data-i18n="prev">السابق</button>
+        <span id="pageInfo">1 / 1</span>
+        <button id="nextPage" class="btn btn-outline" data-i18n="next">التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="loyal-fan" class="section loyal-section">
+    <div class="container loyal-card">
+      <div>
+        <span class="pill" data-i18n="loyalPill">سحوبات وهدايا المتابع الوفي</span>
+        <h2 data-i18n="loyalTitle">تابع صفحاتنا واحصل على هدية خاصة سرية</h2>
+        <p data-i18n="loyalDesc">
+          اشترك في صفحاتنا الرسمية على TikTok و Instagram و Facebook ثم أكد متابعتك لتفعيل رمز المشاركة في السحب والهدية الخاصة (تفاصيل الهدية مفاجأة).
+        </p>
+        <div class="social-buttons">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener" class="btn btn-outline">Facebook</a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
+          <a href="https://www.tiktok.com" target="_blank" rel="noopener" class="btn btn-outline">TikTok</a>
+        </div>
+      </div>
+      <form id="loyalForm" class="loyal-form">
+        <label><input type="checkbox" id="chkFb" required /> Facebook</label>
+        <label><input type="checkbox" id="chkIg" required /> Instagram</label>
+        <label><input type="checkbox" id="chkTt" required /> TikTok</label>
+        <input id="fanHandle" type="text" placeholder="@username / الاسم" required />
+        <button type="submit" class="btn btn-gold" data-i18n="loyalBtn">تفعيل مشاركة المتابع الوفي</button>
+        <div id="loyalResult" class="loyal-result"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>ELHADJ AUTO 13 • WhatsApp: 0673055824</div>
+      <div data-i18n="footerCopy">جميع الحقوق محفوظة © 2026</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
